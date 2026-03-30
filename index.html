@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palmyra Med Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <header class="bg-white border-b border-gray-200 py-4 px-6 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/logo-and-brand/01-nvidia-logo-horiz-500x200-2c50-d.png" alt="NVIDIA Logo" class="h-8">
+                <div class="border-l border-gray-300 h-8 mx-2"></div>
+                <h1 class="text-xl font-bold text-gray-800">Palmyra Med Chat</h1>
+            </div>
+            <button id="testConfigBtn" class="text-sm text-gray-500 hover:text-blue-600 flex items-center">
+                <i class="fas fa-cog mr-1"></i> Settings
+            </button>
+        </div>
+    </header>
+
+    <div id="configPanel" class="hidden bg-white border border-gray-200 shadow-lg rounded-md p-4 absolute right-4 top-16 z-10 w-80">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-semibold text-gray-700">Configuration</h3>
+            <button id="closeConfigBtn" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="configStatus" class="text-sm mb-2"></div>
+        <div class="space-y-2 text-sm text-gray-600">
+            <div><i class="fas fa-key mr-1"></i> API Key: <span class="api-key-display">Loading...</span></div>
+            <div><i class="fas fa-server mr-1"></i> Using Proxy: <span class="proxy-status">Loading...</span></div>
+            <div><i class="fas fa-robot mr-1"></i> Model: <span class="model-name">Loading...</span></div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+                <label for="proxyToggle" class="text-sm text-gray-700">Use Proxy Server</label>
+                <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                    <input type="checkbox" id="proxyToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                    <label for="proxyToggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow flex flex-col max-w-4xl mx-auto w-full p-4">
+        <div id="chatContainer" class="flex-grow flex flex-col overflow-y-auto mb-4 space-y-4">
+            <div class="system-message">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
+                    <div class="flex">
+                        <i class="fas fa-info-circle text-blue-500 mr-3 mt-0.5"></i>
+                        <div>
+                            <p class="text-sm text-gray-700">Hello! I'm Palmyra Med, a 70B-parameter language model specialized in medical knowledge. How can I assist you today?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Chat messages will be added here by JavaScript -->
+        </div>
+
+        <div class="chat-input-container bg-white border border-gray-300 rounded-lg shadow-sm p-3">
+            <form id="messageForm" class="flex items-end">
+                <div class="flex-grow relative">
+                    <textarea id="prompt" class="w-full border-0 focus:ring-0 focus:outline-none px-0 resize-none overflow-hidden text-gray-700 min-h-[40px] max-h-[200px]" placeholder="Type your medical question here..." rows="1"></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="ml-3 p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed h-10 w-10 flex items-center justify-center">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+            <div class="flex justify-between items-center mt-2 px-1 text-xs text-gray-500">
+                <div id="status" class="text-xs"></div>
+                <div><kbd class="px-1 bg-gray-100 rounded">Ctrl</kbd> + <kbd class="px-1 bg-gray-100 rounded">Enter</kbd> to send</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html> 

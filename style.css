@@ -1,0 +1,239 @@
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+}
+
+/* Chat container styles */
+#chatContainer {
+    height: calc(100vh - 180px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+#chatContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chatContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chatContainer::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+/* Message styling */
+.message {
+    display: flex;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.message-content {
+    max-width: 90%;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 12px 12px 0 12px;
+    padding: 10px 16px;
+}
+
+.ai-message {
+    justify-content: flex-start;
+}
+
+.ai-message .message-content {
+    background-color: #f1f5f9;
+    border-radius: 12px 12px 12px 0;
+    padding: 12px 16px;
+    color: #141f2e;
+    line-height: 1.6;
+}
+
+.ai-message .message-content pre {
+    background-color: #e2e8f0;
+    padding: 8px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: "Menlo", "Monaco", "Courier New", monospace;
+    margin: 6px 0;
+    max-width: 100%;
+}
+
+.ai-message code {
+    background-color: #e2e8f0;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: "Menlo", "Monaco", "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar {
+    background-color: #2563eb;
+    color: white;
+}
+
+.ai-avatar {
+    background-color: #10b981;
+    color: white;
+}
+
+/* Typing indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    background-color: #a3a3a3;
+    border-radius: 50%;
+    animation: typingAnimation 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+    margin-right: 0;
+}
+
+@keyframes typingAnimation {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* Smooth transitions and animations */
+.transition-height {
+    transition: height 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading spinner */
+.loader {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(100, 100, 100, 0.2);
+    border-radius: 50%;
+    border-top-color: #4f46e5;
+    animation: spin 0.8s ease-in-out infinite;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Toggle switch styling */
+.toggle-checkbox:checked {
+    transform: translateX(100%);
+    border-color: #10b981;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+    background-color: #10b981;
+}
+
+.toggle-label {
+    transition: background-color 0.2s ease;
+}
+
+/* Config panel animation */
+#configPanel {
+    transform-origin: top right;
+    transition: all 0.2s ease;
+}
+
+#configPanel.show {
+    display: block;
+    animation: scaleIn 0.2s ease forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Textarea auto-resize */
+#prompt {
+    transition: height 0.2s ease;
+}
+
+/* Copy button */
+.copy-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.message:hover .copy-btn {
+    opacity: 1;
+}
+
+/* System message */
+.system-message {
+    margin-bottom: 24px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .message-content {
+        max-width: 85%;
+    }
+    
+    #chatContainer {
+        height: calc(100vh - 160px);
+    }
+} 

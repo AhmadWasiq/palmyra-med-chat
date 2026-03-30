@@ -1,0 +1,18 @@
+{
+  "name": "palmyra-med-interface",
+  "version": "1.0.0",
+  "description": "Interface for NVIDIA Palmyra Med-70B model",
+  "main": "proxy-server.js",
+  "scripts": {
+    "start": "node proxy-server.js",
+    "serve": "serve"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+} 
